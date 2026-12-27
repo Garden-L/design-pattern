@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "channel-pipeline-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "channel-pipeline-pattern"
-path = "examples/02_channel_pipeline.rs"
+name = "channel-pipeline-example"
+path = "examples/log_pipeline.rs"
 
 [dependencies]
 concurrency-core = { path = "../00-core" }

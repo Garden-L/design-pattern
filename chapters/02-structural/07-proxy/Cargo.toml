@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "proxy-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "proxy-pattern"
-path = "examples/02_proxy.rs"
+name = "proxy-example"
+path = "examples/document_access.rs"
 
 [lints]
 workspace = true

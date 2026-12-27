@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "memento-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "memento-pattern"
-path = "examples/02_memento.rs"
+name = "memento-example"
+path = "examples/safe_migration.rs"
 
 [lints]
 workspace = true

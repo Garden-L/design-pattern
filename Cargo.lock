@@ -59,6 +59,9 @@ version = "0.1.0"
 [[package]]
 name = "chain-of-responsibility"
 version = "0.1.0"
+dependencies = [
+ "log",
+]
 
 [[package]]
 name = "channel-pipeline"
@@ -398,6 +401,12 @@ version = "0.1.0"
 [[package]]
 name = "iterator"
 version = "0.1.0"
+
+[[package]]
+name = "log"
+version = "0.4.35"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "macros"

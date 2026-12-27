@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "flyweight-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "flyweight-pattern"
-path = "examples/02_flyweight.rs"
+name = "flyweight-example"
+path = "examples/map_markers.rs"
 
 [lints]
 workspace = true

@@ -1,30 +1,40 @@
 # 러스트로 배우는 디자인 패턴
 
-입문부터 고급까지 디자인 패턴을 러스트의 소유권, 트레잇, enum, 동시성 모델로 학습하는 책자형 강의 코드입니다.
+디자인 패턴을 러스트의 소유권, 트레잇, enum, 동시성 모델로 배우는 강의·학습 자료입니다.
 
 ## 시작하기
 
 ```bash
-cargo test --workspace --all-targets
-cargo fmt --all -- --check
-cargo clippy --workspace --all-targets -- -D warnings
+cargo test -p builder
+cargo run -p builder --example builder-example
 ```
 
 ## 구성
 
-- `chapters/00-foundations`: 러스트 설계 기초
-- `chapters/01-creational`: 생성 패턴
-- `chapters/02-structural`: 구조 패턴
-- `chapters/03-behavioral`: 행동 패턴
-- `chapters/04-rust-native`: 러스트 고유 설계
-- `chapters/05-concurrency-async`: 동시성·비동기
-- `chapters/06-projects`: 통합 프로젝트
-- `docs/course`: 강의 지도, 패턴 비교표, 강사용 자료
+| 위치 | 내용 |
+|---|---|
+| [00 설계 기초](chapters/00-foundations/README.md) | 계약, 가능한 값, 실패 |
+| [01 생성](chapters/01-creational/README.md) | 누가, 언제 만드는가 |
+| [02 구조](chapters/02-structural/README.md) | 어떻게 연결하는가 |
+| [03 행동](chapters/03-behavioral/README.md) | 책임과 흐름을 어떻게 나누는가 |
+| [04 러스트 고유](chapters/04-rust-native/README.md) | 타입과 소유권으로 무엇을 막는가 |
+| [05 동시성·비동기](chapters/05-concurrency-async/README.md) | 상태를 누가 소유하는가 |
+| `projects/` | 통합 프로젝트 |
+| [오픈소스 교재](docs/study/README.md) | tokio·axum 등으로 읽는 패턴 |
+| [강의 안내](docs/course/README.md) · [강사용](docs/instructor/instructor-guide.md) | 운영 자료 |
 
-각 패턴 챕터는 패턴별 디렉터리 안에 직접 구현 단계와 설계 적용 단계,
-동일 계약 테스트, 독립 실습 프로젝트를 포함합니다.
+각 패턴 디렉터리의 `README.md`는 **개념 → 도입 판단 기준 → 오픈소스 구현과 이유 → 예제·실습·복습** 순서입니다. 처음이라면 [Builder](chapters/01-creational/03-builder/README.md)부터 읽으세요.
 
-## 검증 상태
+## 실습
 
-2026-11-14 기준 전체 workspace 테스트, 포맷 검사, Clippy가 통과했습니다. 비동기 서버는 실행 중 취소와 drain/join 순서를 결정적 채널 동기화로 검증합니다.
+각 패턴의 `exercise/src/lib.rs`에 직접 구현하고 `exercise/tests/`에 테스트를 추가합니다.
 
+## 확인 명령
+
+```bash
+cargo fmt --all -- --check
+cargo test --workspace --all-targets
+cargo clippy --workspace --all-targets -- -D warnings
+```
+
+> **현재 상태(2026-12-28):** 책임 연쇄 `src/lib.rs`가 수정 중이라 이에 의존하는 일부 패키지(chain-of-responsibility, behavioral, event-pipeline, event-arbiter 관련)는 전체 명령이 실패할 수 있습니다.

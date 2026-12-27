@@ -20,7 +20,7 @@ minutes plus exercises; this is a teaching estimate, not a measured duration.
 
 | 프로젝트 | 조합하는 패턴 | 핵심 질문 |
 | --- | --- | --- |
-| [단일 활성 이벤트 중재기](../../chapters/03-behavioral/projects/01-event-arbiter/README.md) | Strategy, Pipeline/Chain, State, Observer | 여러 후보 중 하나를 선택하고 활성화·비활성화를 어떻게 일관되게 통보할까? |
+| [단일 활성 이벤트 중재기](../../projects/05-event-arbiter/README.md) | Strategy, Pipeline/Chain, State, Observer | 여러 후보 중 하나를 선택하고 활성화·비활성화를 어떻게 일관되게 통보할까? |
 
 이 목록은 실전 프로젝트 장의 최종 과제가 아니라 행동 패턴을 이해하기
 위한 별도 프로젝트 묶음이다. 이후 다른 패턴 프로젝트를 같은 목록에
@@ -47,24 +47,23 @@ it does not earn a different output or silently discard errors.
 
 Read the seven direct examples in the numbered pattern directories:
 
-- [Strategy](../../chapters/03-behavioral/01-strategy/examples/01_direct.rs) selects arithmetic
+- [Strategy](../../chapters/03-behavioral/01-strategy/tests/fixtures/01_direct.rs) selects arithmetic
   with a boolean branch at the quote call site.
-- [Observer](../../chapters/03-behavioral/02-observer/examples/01_direct.rs) hardcodes email
+- [Observer](../../chapters/03-behavioral/02-observer/tests/fixtures/01_direct.rs) hardcodes email
   and audit delivery inside the publishing loop.
-- [Command](../../chapters/03-behavioral/03-command/examples/01_direct.rs) adds and reverses
+- [Command](../../chapters/03-behavioral/03-command/tests/fixtures/01_direct.rs) adds and reverses
   inline. The caller must keep both operations consistent.
-- [State](../../chapters/03-behavioral/04-state/examples/01_direct.rs) matches state/action
+- [State](../../chapters/03-behavioral/04-state/tests/fixtures/01_direct.rs) matches state/action
   pairs in a caller-owned transition loop.
-- [Chain](../../chapters/03-behavioral/05-chain-of-responsibility/examples/01_direct.rs) puts authorization and
+- [Chain](../../chapters/03-behavioral/05-chain-of-responsibility/tests/fixtures/01_direct.rs) puts authorization and
   lookup branches in one function.
-- [Iterator](../../chapters/03-behavioral/06-iterator/examples/01_direct.rs) keeps an index,
+- [Iterator](../../chapters/03-behavioral/06-iterator/tests/fixtures/01_direct.rs) keeps an index,
   bounds check, and increment in the traversal caller.
-- [Visitor](../../chapters/03-behavioral/07-visitor/examples/01_direct.rs) matches each element
+- [Visitor](../../chapters/03-behavioral/07-visitor/tests/fixtures/01_direct.rs) matches each element
   to render it directly.
 
-Each is a reasonable starting point for one fixed workflow. The test harness
-imports these files as modules, so `cargo +stable test -p behavioral` compiles
-and executes them along with the after examples.
+Each is a reasonable starting point for one fixed workflow. Each pattern crate keeps
+these files under `tests/fixtures/`, and its contract tests compile and run them.
 
 ## Failure
 
@@ -192,7 +191,7 @@ cargo +stable fmt --all -- --check
 cargo +stable clippy --workspace --all-targets -- -D warnings
 ```
 
-The [integration suite](../../chapters/03-behavioral/tests/behavioral.rs) runs
+The [integration suite](../../chapters/03-behavioral) runs
 identical assertions through both versions of each baseline. It checks pricing
 rounding, zero and signed values, empty events, exact recipient order, checked
 addition bounds, undo results, every invalid order transition, chain outcomes,
@@ -207,13 +206,13 @@ and require neither networking nor timing assumptions.
 
 ## Exercises
 
-1. [Threshold pricing](../../exercise/03-behavioral/02-new-strategy/README.md):
+1. [Threshold pricing](../../chapters/03-behavioral/extra-exercises/02-new-strategy/README.md):
    implement a third strategy and check the same fixtures with generic and
    dynamic callers. Keep the baseline quote comparisons unchanged.
-2. [One-shot observer](../../exercise/03-behavioral/03-observer-unsubscribe/README.md):
+2. [One-shot observer](../../chapters/03-behavioral/extra-exercises/03-observer-unsubscribe/README.md):
    build on existing unsubscribe support, handle nested publication and stale
    snapshots, and avoid strong reference cycles.
-3. [Cancellation](../../exercise/03-behavioral/01-new-state-transition/README.md):
+3. [Cancellation](../../chapters/03-behavioral/extra-exercises/01-new-state-transition/README.md):
    add a checked transition and extend both before and after sequence tests
    with identical acceptance criteria.
 

@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "builder-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "builder-pattern"
-path = "examples/02_builder.rs"
+name = "builder-example"
+path = "examples/db_pool_config.rs"
 
 [lints]
 workspace = true

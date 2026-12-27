@@ -20,15 +20,15 @@ even with no jobs. Every started thread needs an owner responsible for joining.
 
 ## Before
 
-The [channel baseline](../../chapters/05-concurrency-async/01-channel-pipeline/examples/01_direct.rs)
-maps a vector serially. The [queue baseline](../../chapters/05-concurrency-async/03-work-queue/examples/01_direct.rs)
+The [channel baseline](../../chapters/05-concurrency-async/01-channel-pipeline/tests/fixtures/01_direct.rs)
+maps a vector serially. The [queue baseline](../../chapters/05-concurrency-async/03-work-queue/tests/fixtures/01_direct.rs)
 builds a result vector in one loop. Both preserve the same finite output
 contract as their pattern callers; their workers argument is validated but does
-not introduce concurrency. A [local counter](../../chapters/05-concurrency-async/02-actor/examples/01_direct.rs)
+not introduce concurrency. A [local counter](../../chapters/05-concurrency-async/02-actor/tests/fixtures/01_direct.rs)
 works through exclusive mutation by one caller. These are good simple choices
 when no concurrent producer or shared state owner is needed.
 
-The [async baseline](../../chapters/05-concurrency-async/04-async-pipeline/examples/01_direct.rs)
+The [async baseline](../../chapters/05-concurrency-async/04-async-pipeline/tests/fixtures/01_direct.rs)
 uses `std::future::poll_fn` and explicitly polls a Tokio receiver and a oneshot
 cancellation future. It preserves wakeups, accumulated results, EOF, and
 cancellation priority manually. Tokio is already necessary here for the
@@ -187,13 +187,13 @@ using the commands in the chapter README.
 
 ## Exercises
 
-1. [Ordering](../../exercise/05-concurrency-async/03-channel-ordering/README.md):
+1. [Ordering](../../chapters/05-concurrency-async/extra-exercises/03-channel-ordering/README.md):
    test deliberately scrambled completion records independently of scheduling.
-2. [Actor messages](../../exercise/05-concurrency-async/01-actor-messages/README.md):
+2. [Actor messages](../../chapters/05-concurrency-async/extra-exercises/01-actor-messages/README.md):
    add an acknowledged Reset message and retain overflow behavior.
-3. [Queue lifecycle](../../exercise/05-concurrency-async/04-queue-lifecycle/README.md):
+3. [Queue lifecycle](../../chapters/05-concurrency-async/extra-exercises/04-queue-lifecycle/README.md):
    design fallible shutdown without abandoning remaining joins.
-4. [Async cancellation](../../exercise/05-concurrency-async/02-async-cancellation/README.md):
+4. [Async cancellation](../../chapters/05-concurrency-async/extra-exercises/02-async-cancellation/README.md):
    stream results with bounded output and cancel a pending send.
 
 ## Instructor notes

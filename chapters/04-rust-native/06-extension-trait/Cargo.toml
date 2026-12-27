@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "extension-trait-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "extension-trait-pattern"
-path = "examples/02_extension_trait.rs"
+name = "extension-trait-example"
+path = "examples/log_masking.rs"
 
 [lints]
 workspace = true

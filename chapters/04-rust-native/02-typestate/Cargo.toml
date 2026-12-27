@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "typestate-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "typestate-pattern"
-path = "examples/02_typestate.rs"
+name = "typestate-example"
+path = "examples/secure_session.rs"
 
 [lints]
 workspace = true

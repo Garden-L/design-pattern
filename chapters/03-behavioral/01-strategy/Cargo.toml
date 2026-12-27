@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "strategy-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "strategy-pattern"
-path = "examples/02_strategy.rs"
+name = "strategy-example"
+path = "examples/shipping_policy.rs"
 
 [lints]
 workspace = true

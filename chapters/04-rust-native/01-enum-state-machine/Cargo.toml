@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "enum-state-machine-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "enum-state-machine-pattern"
-path = "examples/02_enum_state_machine.rs"
+name = "enum-state-machine-example"
+path = "examples/download_job.rs"
 
 [lints]
 workspace = true

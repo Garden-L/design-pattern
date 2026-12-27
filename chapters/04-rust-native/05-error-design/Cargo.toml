@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "error-design-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "error-design-pattern"
-path = "examples/02_error_design.rs"
+name = "error-design-example"
+path = "examples/config_loader.rs"
 
 [lints]
 workspace = true

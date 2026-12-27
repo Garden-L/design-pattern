@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "state-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "state-pattern"
-path = "examples/02_state.rs"
+name = "state-example"
+path = "examples/order_lifecycle.rs"
 
 [lints]
 workspace = true

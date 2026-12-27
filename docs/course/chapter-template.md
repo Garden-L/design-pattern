@@ -16,7 +16,7 @@ constraints and the behavior a caller needs.
 ## 직접 구현
 
 Show the smallest reasonable implementation before the design is introduced.
-Place it in `chapters/<chapter>/<pattern>/examples/01_direct.rs`.
+Keep it as a comparison fixture in `chapters/<chapter>/<pattern>/tests/fixtures/`.
 
 ## Failure
 
@@ -31,7 +31,7 @@ traits, enums, or other Rust choices that matter to the refactoring.
 
 ## 패턴 적용 코드
 
-Show the completed implementation in `examples/02_<pattern>.rs`, identify its
+Show one complete, runnable scenario in `examples/<scenario>.rs`, identify its
 public API from `src/lib.rs`, and explain the important tradeoffs.
 
 ## Comparison
@@ -50,7 +50,7 @@ Provide the command learners can run, for example
 ## Exercises
 
 Give progressively challenging tasks. Put the runnable starter package at
-`exercise/<chapter>/<exercise>/`, with `src/lib.rs` and `tests/exercise.rs`.
+`chapters/<chapter>/<pattern>/exercise/`, with `src/lib.rs` and `tests/exercise.rs`.
 State expected behavior and provide enough acceptance criteria for learners to
 check their work.
 

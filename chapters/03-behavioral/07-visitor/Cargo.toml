@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "visitor-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "visitor-pattern"
-path = "examples/02_visitor.rs"
+name = "visitor-example"
+path = "examples/config_checks.rs"
 
 [lints]
 workspace = true

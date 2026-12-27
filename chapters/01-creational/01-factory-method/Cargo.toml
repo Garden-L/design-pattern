@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "factory-method-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "factory-method-pattern"
-path = "examples/02_factory_method.rs"
+name = "factory-method-example"
+path = "examples/export_job.rs"
 
 [lints]
 workspace = true

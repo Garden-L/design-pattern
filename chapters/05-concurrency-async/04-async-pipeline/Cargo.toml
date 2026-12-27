@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "async-pipeline-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "async-pipeline-pattern"
-path = "examples/02_async_pipeline.rs"
+name = "async-pipeline-example"
+path = "examples/ingest_with_shutdown.rs"
 
 [dependencies]
 concurrency-core = { path = "../00-core" }

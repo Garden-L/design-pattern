@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "bridge-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "bridge-pattern"
-path = "examples/02_bridge.rs"
+name = "bridge-example"
+path = "examples/alert_channels.rs"
 
 [lints]
 workspace = true

@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "mediator-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "mediator-pattern"
-path = "examples/02_mediator.rs"
+name = "mediator-example"
+path = "examples/form_dialog.rs"
 
 [lints]
 workspace = true

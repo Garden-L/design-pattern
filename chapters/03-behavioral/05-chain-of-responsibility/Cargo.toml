@@ -5,14 +5,12 @@ edition.workspace = true
 autoexamples = false
 license.workspace = true
 
-[[example]]
-name = "chain-of-responsibility-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "chain-of-responsibility-pattern"
-path = "examples/02_chain_of_responsibility.rs"
-
 [lints]
 workspace = true
 
+[[example]]
+name = "chain-of-responsibility-example"
+path = "examples/expense_approval.rs"
+
+[dependencies]
+log = "0.4.35"

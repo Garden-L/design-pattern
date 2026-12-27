@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "macros-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "macros-pattern"
-path = "examples/02_macros.rs"
+name = "macros-example"
+path = "examples/typed_ids.rs"
 
 [lints]
 workspace = true

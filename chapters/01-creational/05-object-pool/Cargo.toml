@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "object-pool-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "object-pool-pattern"
-path = "examples/02_object_pool.rs"
+name = "object-pool-example"
+path = "examples/connection_pool.rs"
 
 [lints]
 workspace = true

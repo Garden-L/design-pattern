@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "command-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "command-pattern"
-path = "examples/02_command.rs"
+name = "command-example"
+path = "examples/editor_history.rs"
 
 [lints]
 workspace = true

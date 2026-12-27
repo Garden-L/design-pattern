@@ -47,8 +47,8 @@ produce inconsistent values across services.
 ## After
 
 Each pattern is an independent Rust crate. Its public API lives in
-`src/lib.rs`, the direct implementation is in `examples/01_direct.rs`,
-and the pattern implementation is in `examples/02_<pattern>.rs`.
+`src/lib.rs`, the direct implementation is in `tests/fixtures/01_direct.rs`,
+and the pattern implementation is in `tests/fixtures/02_<pattern>.rs`.
 `NotificationFactory::create(&self, message: &str) -> Box<dyn Notification>`,
 `ReportBuilder::new()` and `build() -> Result<Report, BuildError>`,
 `Prototype::clone_box(&self) -> Box<dyn Prototype>`, and
@@ -83,11 +83,11 @@ trait-object cloning, sender substitution, and shared configuration.
 
 ## Exercises
 
-1. [Add a product](../../exercise/01-creational/01-new-product/README.md):
+1. [Add a product](../../chapters/01-creational/extra-exercises/01-new-product/README.md):
    implement push notifications and extend the shared test.
-2. [Require an author](../../exercise/01-creational/02-required-field/README.md):
+2. [Require an author](../../chapters/01-creational/extra-exercises/02-required-field/README.md):
    add validation and matching before/after behavior.
-3. [Inject a test double](../../exercise/01-creational/03-test-double/README.md):
+3. [Inject a test double](../../chapters/01-creational/extra-exercises/03-test-double/README.md):
    record two messages and check order.
 
 ## Instructor notes

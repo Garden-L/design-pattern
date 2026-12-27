@@ -2,19 +2,17 @@
 
 ## 소스 코드 구조
 
-각 챕터는 강의 코드와 학생 작업 코드를 분리합니다.
-
 ```text
-chapters/*/  챕터별 강의 순서와 패턴별 직접 구현·설계 적용 코드
-src/        챕터에서 재사용하는 실제 패턴 구현
-exercise/*/ 학습자가 수정하는 starter.rs와 과제 설명
-tests/      강의·연습 결과를 검증하는 통합 테스트
+chapters/<챕터>/<패턴>/
+  README.md    개념 → 판단 기준 → 오픈소스 → 노트
+  src/         라이브러리 구현
+  examples/    강의 예제 하나
+  tests/       계약 테스트와 비교용 fixtures/
+  exercise/    학생 실습 crate
+projects/      통합 프로젝트
+docs/study/    오픈소스 교재
+docs/instructor/  강사용 자료
 ```
-
-기존 `before/`, `after/`, 챕터 내부 `lessons/`, `exercises/`,
-`exercise/`는 새 구조와 섞이지 않도록 `archive/legacy/`로 이동했습니다.
-새 강의 자료에서는 `chapters/<chapter>/<pattern>/`와
-`exercise/<chapter>/<pattern>/`의 대칭 구조만 사용합니다.
 
 ## 학습 경로
 
@@ -41,8 +39,7 @@ tests/      강의·연습 결과를 검증하는 통합 테스트
 
 ## 챕터 운영
 
-각 챕터는 문제 상황, 직접 구현, 변경 요구사항, 설계 적용, 동일 테스트,
-트레이드오프, 실습, 강사용 질문 순서로 진행합니다.
+각 챕터는 문제, 해결책, 도입 판단 기준, 오픈소스 사례, 강의 예제, 실습, 복습 순서로 진행합니다.
 
 ## 확인 명령
 
@@ -53,11 +50,7 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace --doc
 ```
 
-## 검증 결과
-
-2026-11-15 기준 `cargo test --workspace --all-targets`는 통합 테스트를, `cargo test --workspace --doc`는 compile-fail doctest 4개를 별도로 검증한다. format check와 strict Clippy도 함께 실행한다.
-
-상세 비교표는 `pattern-comparison-matrix.md`, 용어는 `glossary.md`, 수업 운영은 `instructor-guide.md`에서 확인한다.
+상세 비교표는 `pattern-comparison-matrix.md`, 용어는 `glossary.md`, 수업 운영은 [`instructor-guide.md`](../instructor/instructor-guide.md)에서 확인한다.
 
 ## 알려진 교육용 한계
 

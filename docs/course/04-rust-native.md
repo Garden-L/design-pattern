@@ -96,11 +96,11 @@ ordered audit logs, parse and I/O sources, and whitespace slug cases.
 
 ## Exercises
 
-1. [Invalid transition](../../exercise/04-rust-native/01-invalid-transition/README.md):
+1. [Invalid transition](../../chapters/04-rust-native/extra-exercises/01-invalid-transition/README.md):
    start from a failing send assertion, then fix the action sequence.
-2. [Required fields](../../exercise/04-rust-native/03-typestate-fields/README.md):
+2. [Required fields](../../chapters/04-rust-native/extra-exercises/03-typestate-fields/README.md):
    observe a compile failure and make both construction orders compile.
-3. [Scope cleanup](../../exercise/04-rust-native/02-raii-cleanup/README.md):
+3. [Scope cleanup](../../chapters/04-rust-native/extra-exercises/02-raii-cleanup/README.md):
    add an early return and compare normal return with unwinding.
 
 ## Instructor notes

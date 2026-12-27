@@ -11,10 +11,10 @@ per project, with extra time for async ownership. These are estimates.
 
 | Project | Run / test package | Learning checkpoint |
 | --- | --- | --- |
-| [Notification CLI](../../chapters/06-projects/01-notification-cli/README.md) | notification-cli | Compose construction, policy, and orchestration |
-| [Event pipeline](../../chapters/06-projects/02-event-pipeline/README.md) | event-pipeline | Separate routing, command effects, observers, and actor state |
-| [Plugin system](../../chapters/06-projects/03-plugin-system/README.md) | plugin-system | Adapt, proxy, erase types, and preserve errors |
-| [Async server](../../chapters/06-projects/04-async-server/README.md) | async-server | Configure, transition, backpressure, cancel, and join |
+| [Notification CLI](../../projects/01-notification-cli/README.md) | notification-cli | Compose construction, policy, and orchestration |
+| [Event pipeline](../../projects/02-event-pipeline/README.md) | event-pipeline | Separate routing, command effects, observers, and actor state |
+| [Plugin system](../../projects/03-plugin-system/README.md) | plugin-system | Adapt, proxy, erase types, and preserve errors |
+| [Async server](../../projects/04-async-server/README.md) | async-server | Configure, transition, backpressure, cancel, and join |
 
 ## Problem
 
@@ -79,33 +79,33 @@ actual APIs; domain-specific facades/builders/adapters remain local.
 
 | CLI requirement | Pattern / introducing chapter | Integration |
 | --- | --- | --- |
-| Select product | [Factory, 01](../../chapters/01-creational/src/factory_method.rs) | EmailFactory / SmsFactory create notifications |
-| Require report fields | [Builder, 01](../../chapters/01-creational/src/builder.rs) | ReportBuilder validates before delivery |
-| Exchange price rule | [Strategy, 03](../../chapters/03-behavioral/src/strategy.rs) | PricingStrategy borrowed at runtime |
-| One orchestration call | [Facade, 02](../../chapters/02-structural/src/facade.rs) | NotificationFacade follows the pattern in its own domain |
+| Select product | [Factory, 01](../../chapters/01-creational/01-factory-method/src/lib.rs) | EmailFactory / SmsFactory create notifications |
+| Require report fields | [Builder, 01](../../chapters/01-creational/03-builder/src/lib.rs) | ReportBuilder validates before delivery |
+| Exchange price rule | [Strategy, 03](../../chapters/03-behavioral/01-strategy/src/lib.rs) | PricingStrategy borrowed at runtime |
+| One orchestration call | [Facade, 02](../../chapters/02-structural/05-facade/src/lib.rs) | NotificationFacade follows the pattern in its own domain |
 
 | Event requirement | Pattern / introducing chapter | Integration |
 | --- | --- | --- |
-| Validate then route | [Chain, 03](../../chapters/03-behavioral/src/chain.rs) | RejectEmpty → RouteAdd; only Pass continues |
-| Apply checked changes | [Command, 03](../../chapters/03-behavioral/src/command.rs) | Add executes on Context |
-| Deliver accepted changes | [Observer, 03](../../chapters/03-behavioral/src/observer.rs) | EventBus publishes balance events |
-| Own metrics across a mailbox | [Actor, 05](../../chapters/05-concurrency-async/src/actor.rs) | CounterActor replies acknowledge count updates |
+| Validate then route | [Chain, 03](../../chapters/03-behavioral/05-chain-of-responsibility/src/lib.rs) | RejectEmpty → RouteAdd; only Pass continues |
+| Apply checked changes | [Command, 03](../../chapters/03-behavioral/03-command/src/lib.rs) | Add executes on Context |
+| Deliver accepted changes | [Observer, 03](../../chapters/03-behavioral/02-observer/src/lib.rs) | EventBus publishes balance events |
+| Own metrics across a mailbox | [Actor, 05](../../chapters/05-concurrency-async/02-actor/src/lib.rs) | CounterActor replies acknowledge count updates |
 
 | Plugin requirement | Pattern / introducing chapter | Integration |
 | --- | --- | --- |
-| Translate interfaces | [Adapter, 02](../../chapters/02-structural/src/adapter.rs) | DocumentPlugin and LegacyAdapter implement Plugin |
-| Cache successes, retry errors | [Proxy, 02](../../chapters/02-structural/src/proxy.rs) | Actual CachedProxy wraps the chapter store |
-| Hold different concrete plugins | [Boxed Factory products, 01](../../chapters/01-creational/src/factory_method.rs), [Composite nodes, 02](../../chapters/02-structural/src/composite.rs) | Box<dyn Plugin> makes the earlier type erasure technique explicit |
-| Retain underlying causes | [Error design, 04](../../chapters/04-rust-native/src/error_design.rs) | PluginError::App wraps AppError; source reaches io::Error |
+| Translate interfaces | [Adapter, 02](../../chapters/02-structural/01-adapter/src/lib.rs) | DocumentPlugin and LegacyAdapter implement Plugin |
+| Cache successes, retry errors | [Proxy, 02](../../chapters/02-structural/07-proxy/src/lib.rs) | Actual CachedProxy wraps the chapter store |
+| Hold different concrete plugins | [Boxed Factory products, 01](../../chapters/01-creational/01-factory-method/src/lib.rs), [Composite nodes, 02](../../chapters/02-structural/03-composite/src/lib.rs) | Box<dyn Plugin> makes the earlier type erasure technique explicit |
+| Retain underlying causes | [Error design, 04](../../chapters/04-rust-native/05-error-design/src/lib.rs) | PluginError::App wraps AppError; source reaches io::Error |
 
 | Server requirement | Pattern / introducing chapter | Integration |
 | --- | --- | --- |
-| Validate construction | [Builder, 01](../../chapters/01-creational/src/builder.rs) | ServerBuilder stores validated worker/capacity settings |
-| Check lifecycle | [State, 03](../../chapters/03-behavioral/src/state.rs), [enum connection, 04](../../chapters/04-rust-native/src/enum_state_machine.rs) | ConnectionState guards start/serve; local RAII resets on exit |
-| Own and join parallel work | [Work queue, 05](../../chapters/05-concurrency-async/src/work_queue.rs) | A blocking task owns WorkQueue and its shutdown |
-| Stop async waiting | [Cancellation, 05](../../chapters/05-concurrency-async/src/async_pipeline.rs) | Biased select handles input and bridge-send waits |
-| Distinguish failure causes | [Error design, 04](../../chapters/04-rust-native/src/error_design.rs) | ServerError retains queue, cancellation, and task sources |
-| Reset on early exit/drop | [RAII, 04](../../chapters/04-rust-native/src/raii.rs) | ResetState guard closes the lifecycle scope |
+| Validate construction | [Builder, 01](../../chapters/01-creational/03-builder/src/lib.rs) | ServerBuilder stores validated worker/capacity settings |
+| Check lifecycle | [State, 03](../../chapters/03-behavioral/04-state/src/lib.rs), [enum connection, 04](../../chapters/04-rust-native/01-enum-state-machine/src/lib.rs) | ConnectionState guards start/serve; local RAII resets on exit |
+| Own and join parallel work | [Work queue, 05](../../chapters/05-concurrency-async/03-work-queue/src/lib.rs) | A blocking task owns WorkQueue and its shutdown |
+| Stop async waiting | [Cancellation, 05](../../chapters/05-concurrency-async/04-async-pipeline/src/lib.rs) | Biased select handles input and bridge-send waits |
+| Distinguish failure causes | [Error design, 04](../../chapters/04-rust-native/05-error-design/src/lib.rs) | ServerError retains queue, cancellation, and task sources |
+| Reset on early exit/drop | [RAII, 04](../../chapters/04-rust-native/03-raii/src/lib.rs) | ResetState guard closes the lifecycle scope |
 
 
 ## After

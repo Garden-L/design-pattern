@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "interpreter-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "interpreter-pattern"
-path = "examples/02_interpreter.rs"
+name = "interpreter-example"
+path = "examples/discount_rules.rs"
 
 [lints]
 workspace = true

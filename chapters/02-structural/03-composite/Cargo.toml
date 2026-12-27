@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "composite-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "composite-pattern"
-path = "examples/02_composite.rs"
+name = "composite-example"
+path = "examples/permission_tree.rs"
 
 [lints]
 workspace = true

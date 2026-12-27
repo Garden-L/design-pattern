@@ -57,7 +57,7 @@ work. Two `u64` IDs can be swapped silently by the compiler.
 
 Each pattern is an independent Rust crate. Its public API is in `src/lib.rs`;
 the direct implementation and pattern example are in
-`examples/01_direct.rs` and `examples/02_<pattern>.rs`.
+`tests/fixtures/01_direct.rs` and `tests/fixtures/02_<pattern>.rs`.
 The important signatures are `PaymentProcessor::charge(&self, u64) ->
 Result<(), PaymentError>`, `Service::execute(&self, &str) -> Result<String,
 ServiceError>`, `Node::render(&self) -> String`, and
@@ -93,11 +93,11 @@ the two ID types cannot be interchanged. Run
 
 ## Exercises
 
-1. [Adapt another API](../../exercise/02-structural/03-second-external-api/README.md):
+1. [Adapt another API](../../chapters/02-structural/extra-exercises/03-second-external-api/README.md):
    keep the `PaymentProcessor` contract and map errors from a voucher API.
-2. [Add a decorator](../../exercise/02-structural/02-second-decorator/README.md):
+2. [Add a decorator](../../chapters/02-structural/extra-exercises/02-second-decorator/README.md):
    compose a prefix wrapper with logging in both orders.
-3. [Add a node](../../exercise/02-structural/01-new-composite-node/README.md):
+3. [Add a node](../../chapters/02-structural/extra-exercises/01-new-composite-node/README.md):
    render a bracketed nested group and its empty case.
 
 ## Instructor notes

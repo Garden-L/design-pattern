@@ -30,10 +30,10 @@
 
 **Files:**
 - Modify: `Cargo.toml`
-- Create: `chapters/03-behavioral/projects/01-event-arbiter/Cargo.toml`
-- Create: `chapters/03-behavioral/projects/01-event-arbiter/src/lib.rs`
-- Create: `chapters/03-behavioral/projects/01-event-arbiter/src/main.rs`
-- Create: `chapters/03-behavioral/projects/01-event-arbiter/tests/arbiter.rs`
+- Create: `projects/05-event-arbiter/Cargo.toml`
+- Create: `projects/05-event-arbiter/src/lib.rs`
+- Create: `projects/05-event-arbiter/src/main.rs`
+- Create: `projects/05-event-arbiter/tests/arbiter.rs`
 
 **Interfaces:**
 - `Event`, `Context`, `EventFilter`, `EventScorer`, `SelectionResult`, `EventListener`, and `EventArbiter` are public from `event_arbiter`.
@@ -48,7 +48,7 @@
 ### Task 2: Teaching README
 
 **Files:**
-- Create: `chapters/03-behavioral/projects/01-event-arbiter/README.md`
+- Create: `projects/05-event-arbiter/README.md`
 
 **Interfaces:**
 - Documents the public API from Task 1 and the exact test command.

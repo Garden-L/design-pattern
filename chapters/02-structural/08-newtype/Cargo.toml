@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "newtype-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "newtype-pattern"
-path = "examples/02_newtype.rs"
+name = "newtype-example"
+path = "examples/money_and_ids.rs"
 
 [lints]
 workspace = true

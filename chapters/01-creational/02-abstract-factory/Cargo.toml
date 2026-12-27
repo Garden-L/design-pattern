@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "abstract-factory-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "abstract-factory-pattern"
-path = "examples/02_abstract_factory.rs"
+name = "abstract-factory-example"
+path = "examples/cloud_provider.rs"
 
 [lints]
 workspace = true

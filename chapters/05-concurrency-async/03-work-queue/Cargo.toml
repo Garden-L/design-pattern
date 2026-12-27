@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "work-queue-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "work-queue-pattern"
-path = "examples/02_work_queue.rs"
+name = "work-queue-example"
+path = "examples/thumbnail_workers.rs"
 
 [dependencies]
 concurrency-core = { path = "../00-core" }

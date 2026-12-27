@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "observer-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "observer-pattern"
-path = "examples/02_observer.rs"
+name = "observer-example"
+path = "examples/order_events.rs"
 
 [lints]
 workspace = true

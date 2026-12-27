@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "design-foundations-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "design-foundations-pattern"
-path = "examples/02_design_foundations.rs"
+name = "design-foundations-example"
+path = "examples/shipping_quote.rs"
 
 [lints]
 workspace = true

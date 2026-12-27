@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "singleton-alternatives-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "singleton-alternatives-pattern"
-path = "examples/02_singleton_alternatives.rs"
+name = "singleton-alternatives-example"
+path = "examples/tenant_config.rs"
 
 [lints]
 workspace = true

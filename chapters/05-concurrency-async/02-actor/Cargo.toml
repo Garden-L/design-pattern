@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "actor-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "actor-pattern"
-path = "examples/02_actor.rs"
+name = "actor-example"
+path = "examples/bank_account.rs"
 
 [lints]
 workspace = true

@@ -180,10 +180,10 @@
 ### Task 7: Integrated projects
 
 **Files:**
-- Create: `chapters/06-projects/01-notification-cli/`
-- Create: `chapters/06-projects/02-event-pipeline/`
-- Create: `chapters/06-projects/03-plugin-system/`
-- Create: `chapters/06-projects/04-async-server/`
+- Create: `projects/01-notification-cli/`
+- Create: `projects/02-event-pipeline/`
+- Create: `projects/03-plugin-system/`
+- Create: `projects/04-async-server/`
 - Create: `docs/course/06-projects.md`
 
 - [ ] **Step 1: Implement the notification CLI** using Factory, Strategy, Builder, and Facade; add command-level tests.

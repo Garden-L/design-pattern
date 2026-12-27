@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "interior-mutability-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "interior-mutability-pattern"
-path = "examples/02_interior_mutability.rs"
+name = "interior-mutability-example"
+path = "examples/cached_repository.rs"
 
 [lints]
 workspace = true

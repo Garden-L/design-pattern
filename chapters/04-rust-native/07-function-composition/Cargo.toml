@@ -6,12 +6,8 @@ autoexamples = false
 license.workspace = true
 
 [[example]]
-name = "function-composition-direct"
-path = "examples/01_direct.rs"
-
-[[example]]
-name = "function-composition-pattern"
-path = "examples/02_function_composition.rs"
+name = "function-composition-example"
+path = "examples/request_validation.rs"
 
 [lints]
 workspace = true
